@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Majalah Karya Nann</title>
+<meta name="claude:search" content="Portofolio karya bergaya majalah mode, hitam putih dengan judul serif besar. Pembaca menjelajahi sampul, rubrik, dan cerita tiap karya; Ada halaman Di balik karya dan Tentang; pemilik mengatur karya, warna, judul, bio, dan paragraf cerita lewat mode pengelola.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+body{--mut:color-mix(in srgb,var(--fg) 65%,var(--bg));--line:color-mix(in srgb,var(--fg) 18%,var(--bg));--ph:color-mix(in srgb,var(--fg) 8%,var(--bg))}
+.mast,.r{color:var(--ac,var(--fg))}
+:root{--bg:#fff;--fg:#000;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--fg:#fff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--fg:#fff;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 16px/1.65 Jost,sans-serif}
+.w{max-width:1100px;margin:auto;padding:0 18px}
+h1,h2,h3{font-family:'Bodoni Moda',Didot,serif;font-weight:400;line-height:1.05;margin:0;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+button{font:400 14px Jost,sans-serif;background:none;color:var(--fg);border:1px solid var(--fg);padding:8px 16px;cursor:pointer}
+nav button{border:0;text-transform:uppercase;letter-spacing:.16em;font-size:12px;border-bottom:1px solid transparent}
+nav button[aria-pressed=true]{border-bottom-color:var(--fg)}
+.mast{display:block;text-align:center;padding:14px 0 6px;font-size:clamp(3.5rem,17vw,11rem);text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
+.slogan{text-align:center;margin:0 0 12px;font:italic 17px 'Bodoni Moda',serif}
+nav{display:flex;flex-wrap:wrap;justify-content:center;border-block:1px solid var(--fg);padding:2px}
+img{display:block;width:100%;object-fit:cover;background:var(--ph)}
+.ph{background:var(--ph);display:grid;place-items:center;font:italic 3rem 'Bodoni Moda',serif;color:var(--mut)}
+.cover{display:block;margin:22px 0 40px;text-align:center}
+.cover img,.cover .ph{aspect-ratio:4/5;max-height:80vh}
+.cover h2{font-size:clamp(2.4rem,7vw,5rem);margin:16px 0 8px}
+.r{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 16px;border-top:1px solid var(--line);padding-top:30px}
+.grid img,.grid .ph{aspect-ratio:3/4;margin-bottom:10px}
+.grid h3{font-size:1.5rem;margin:4px 0}
+.grid>:nth-child(5n+1){grid-column:1/-1}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:48px 28px}.grid>:nth-child(5n+1){grid-column:span 2}}
+article{max-width:720px;margin:28px auto;text-align:center}
+article h2{font-size:clamp(2.6rem,9vw,5.5rem);margin:10px 0 16px}
+article img{margin:24px 0;object-fit:contain;max-height:90vh;background:none}
+.lead{font:italic 1.35rem/1.5 'Bodoni Moda',serif}
+.body{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.body::first-letter{float:left;font:400 4.4rem/.9 'Bodoni Moda',serif;padding:4px 10px 0 0}
+footer{border-top:1px solid var(--fg);margin-top:56px;padding:20px 0 30px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+dialog{background:var(--bg);color:var(--fg);border:1px solid var(--fg);width:min(520px,94vw);padding:20px}
+label{display:block;margin:10px 0 0;font-size:14px}
+input,textarea{width:100%;font:300 16px Jost,sans-serif;background:var(--bg);color:var(--fg);border:1px solid var(--mut);padding:8px}
+input[type=checkbox]{width:auto;margin-right:8px}
+input[type=color]{height:48px;padding:4px}
+</style>
+</head>
+<body>
+<div class="w"><header><a class="mast" href="#beranda"><h1 id="nama" style="font-size:inherit">Nann</h1></a><p class="slogan" id="slogan"></p><nav id="nav"></nav><div class="bar" id="bar"></div></header>
+<main id="main"><p class="mut" style="text-align:center">Memuat edisi…</p></main>
+<footer id="foot"></footer></div>
+<dialog id="dlg"></dialog>
+<script>
+const $=id=>document.getElementById(id);
+function el(t,p,...k){const e=Object.assign(document.createElement(t),p);e.append(...k.filter(Boolean));return e}
+let items=[],site={nama:'Nann',slogan:'Kumpulan karya dan cerita di baliknya'},db,assets,owner=false,dev=false,cat='',msg='';
+const btn=(t,f)=>el('button',{type:'button',textContent:t,onclick:f});
+const foto=k=>k.foto?el('img',{src:'/_blob/'+k.foto,alt:k.judul}):el('div',{className:'ph',textContent:(k.judul||'N')[0]});
+const rubrik=k=>el('div',{className:'r',textContent:k.rubrik||'Karya'});
+
+function card(k,cover){
+ return el('div',{},el('a',{href:'#k-'+k.id,className:cover?'cover':''},foto(k),rubrik(k),el(cover?'h2':'h3',{textContent:k.judul}),el('div',{className:'mut',textContent:k.ringkasan||''})),
+  dev&&el('div',{className:'bar'},btn('Ubah',()=>edit(k))));
+}
+function render(){
+ $('nama').textContent=site.nama;$('slogan').textContent=site.slogan;document.title='Majalah '+site.nama;
+ const cats=[...new Set(items.map(k=>k.rubrik).filter(Boolean))];
+ if(!cats.includes(cat))cat='';
+ warnai(site);
+ const h=location.hash.slice(1);
+ const tab=(t,on,f)=>{const b=btn(t,f);b.setAttribute('aria-pressed',on);return b};
+ $('nav').replaceChildren(...['',...cats].map(c=>tab(c||'Semua',h!=='cerita'&&h!=='tentang'&&c===cat,()=>{cat=c;location.hash='beranda';render()})),...[['cerita','Di balik karya'],['tentang','Tentang']].map(([x,t])=>tab(t,h===x,()=>location.hash=x)));
+ $('bar').replaceChildren(...(dev?[btn('Tambah karya',()=>edit()),btn('Judul',editSite),btn('Warna',editWarna),btn('Bio',editBio)]:[]));
+ $('foot').replaceChildren(...(owner?[btn(dev?'Keluar mode pengelola':'Mode pengelola',()=>{dev=!dev;render()})]:[el('span',{className:'mut',textContent:'© '+new Date().getFullYear()+' '+site.nama})]));
+ const id=location.hash.startsWith('#k-')?location.hash.slice(3):'',k=items.find(x=>x.id===id),m=$('main');
+ if(h==='tentang'){m.replaceChildren(el('article',{},el('h2',{textContent:site.penulis||'Tentang saya'}),site.fotoBio&&el('img',{src:'/_blob/'+site.fotoBio,alt:'Foto profil'}),paragraf(site.bio||'Bio belum diisi.')));return}
+ if(h==='cerita'){const s=items.filter(x=>dev||x.cerita);m.replaceChildren(...(s.length?s.map(x=>el('article',{},rubrik(x),el('h2',{textContent:x.judul}),x.foto&&foto(x),paragraf(x.cerita||'Belum ada cerita.'),dev&&el('div',{className:'bar'},btn('Isi paragraf',()=>edit(x))))):[el('p',{className:'mut',textContent:msg||'Belum ada cerita yang ditulis.'})]));return}
+ if(k){
+  const link=/^https:\/\//.test(k.tautan||'')&&el('p',{},el('a',{href:k.tautan,target:'_blank',rel:'noopener',textContent:'Lihat karya lengkap',style:'border-bottom:1px solid'}));
+  m.replaceChildren(el('article',{},rubrik(k),el('h2',{textContent:k.judul}),el('p',{className:'lead',textContent:k.ringkasan||''}),k.foto&&foto(k),k.cerita&&paragraf(k.cerita),link,el('div',{className:'bar'},btn('Kembali ke beranda',()=>location.hash='beranda'),dev&&btn('Ubah',()=>edit(k)))));
+  return;
+ }
+ const list=items.filter(x=>!cat||x.rubrik===cat);
+ if(!list.length){m.replaceChildren(el('div',{className:'cover'},el('div',{className:'ph',textContent:site.nama[0]}),el('h2',{textContent:'Edisi pertama segera terbit'}),el('p',{className:'mut',textContent:msg||(owner?'Ketuk “Mode pengelola” di bawah untuk menambah karya pertamamu.':'Belum ada karya yang bisa ditampilkan.')})));return}
+ const c=list.find(x=>x.id===site.sampul)||list[0];
+ const rest=list.filter(x=>x!==c);
+ m.replaceChildren(card(c,true),rest.length?el('div',{className:'grid'},...rest.map(x=>card(x))):'');
+}
+
+function field(label,value,area){const i=el(area?'textarea':'input',{value:value||''});if(area)i.rows=6;return[el('label',{},label,i),i]}
+function open(title,nodes,save,del){
+ const d=$('dlg'),st=el('p',{className:'mut'});
+ const s=btn('Simpan',async()=>{s.disabled=true;st.textContent='Menyimpan…';try{await save();d.close()}catch(e){st.textContent='Gagal menyimpan: '+(e.message||e.code)+'. Coba lagi.'}s.disabled=false});
+ let h;if(del){let sure=false;h=btn('Hapus',async()=>{if(!sure){sure=true;h.textContent='Ketuk lagi untuk menghapus';return}try{await del();d.close();location.hash='beranda'}catch(e){st.textContent='Gagal menghapus. Coba lagi.'}})}
+ d.replaceChildren(el('h2',{textContent:title}),...nodes,st,el('div',{className:'bar'},s,btn('Batal',()=>d.close()),h));d.showModal();
+}
+function edit(k){
+ const [a,judul]=field('Judul',k?.judul),[b,rub]=field('Rubrik (mis. Fotografi, Desain, Tulisan)',k?.rubrik),[c,ring]=field('Ringkasan satu kalimat',k?.ringkasan),[e,cerita]=isiParagraf(k?.cerita),[f,url]=field('Tautan (opsional, diawali https://)',k?.tautan);
+ const file=el('input',{type:'file',accept:'image/jpeg,image/png,image/webp,image/gif'}),cv=el('input',{type:'checkbox',checked:!!k&&site.sampul===k.id});
+ const id=k?.id||'k'+Date.now().toString(36);let foto=k?.foto||'';
+ open(k?'Ubah karya':'Tambah karya',[a,b,c,e,f,el('label',{},k?.foto?'Ganti foto':'Foto',file),el('label',{},cv,'Jadikan sampul')],async()=>{
+  if(!judul.value.trim())throw Error('judul belum diisi');
+  if(file.files[0]){foto=(await assets.upload(file.files[0])).id;file.value=''}
+  await db.doc('karya/'+id).set({id,judul:judul.value.trim(),rubrik:rub.value.trim(),ringkasan:ring.value.trim(),cerita:cerita(),tautan:url.value.trim(),foto,dibuat:k?.dibuat||Date.now()});
+  if(cv.checked)await db.doc('situs/utama').set({...site,sampul:id});
+ },k&&(()=>db.doc('karya/'+id).delete()));
+}
+function paragraf(t){return el('div',{className:'body'},...t.split(/\n\s*\n/).map(x=>el('p',{textContent:x})))}
+function isiParagraf(v){
+ const box=el('div'),add=t=>{const [l,i]=field('Paragraf '+(box.children.length+1),t,true);box.append(l);return i};
+ (v?v.split(/\n\s*\n/):['']).forEach(add);
+ return[el('div',{},el('p',{textContent:'Cerita di balik karya'}),box,el('div',{className:'bar'},btn('Tambah paragraf',()=>add('').focus()))),()=>[...box.querySelectorAll('textarea')].map(t=>t.value.trim()).filter(Boolean).join('\n\n')];
+}
+function warnai(w){const s=document.documentElement.style;for(const [v,x] of [['--bg',w.bg],['--fg',w.fg],['--ac',w.ac]])x?s.setProperty(v,x):s.removeProperty(v)}
+const terang=h=>{const [r,g,b]=h.match(/\w\w/g).map(x=>{x=parseInt(x,16)/255;return x<=.04?x/12.92:((x+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const kontras=(a,b)=>{const [x,y]=[terang(a),terang(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)};
+function editWarna(){
+ const warna=(t,v)=>{const i=el('input',{type:'color',value:v});return[el('label',{},t,i),i]};
+ const [a,bg]=warna('Latar',site.bg||'#ffffff'),[b,fg]=warna('Teks',site.fg||'#000000'),[c,ac]=warna('Aksen (judul dan rubrik)',site.ac||site.fg||'#000000');
+ const awal=el('input',{type:'checkbox'});
+ open('Warna',[a,b,c,el('label',{},awal,'Kembali ke warna awal')],()=>{
+  if(!awal.checked&&(kontras(bg.value,fg.value)<4.5||kontras(bg.value,ac.value)<3))throw Error('warna tulisan terlalu mirip dengan latar');
+  return db.doc('situs/utama').set({...site,bg:awal.checked?'':bg.value,fg:awal.checked?'':fg.value,ac:awal.checked?'':ac.value});
+ });
+}
+function editBio(){
+ const [a,n]=field('Nama kamu',site.penulis),[b,bio]=field('Bio (baris kosong memisahkan paragraf)',site.bio,true),file=el('input',{type:'file',accept:'image/jpeg,image/png,image/webp,image/gif'});
+ open('Bio',[a,el('label',{},'Foto profil',file),b],async()=>{
+  let fotoBio=site.fotoBio||'';if(file.files[0])fotoBio=(await assets.upload(file.files[0])).id;
+  await db.doc('situs/utama').set({...site,penulis:n.value.trim(),bio:bio.value.trim(),fotoBio});location.hash='tentang';
+ });
+}
+function editSite(){
+ const [a,n]=field('Judul portofolio',site.nama),[b,s]=field('Slogan',site.slogan);
+ open('Judul portofolio',[a,b],()=>db.doc('situs/utama').set({...site,nama:n.value.trim()||'Nann',slogan:s.value.trim()}));
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+(async()=>{
+ const gagal='Karya belum bisa dimuat. Masuk ke akun Claude, lalu buka halaman ini lagi.';
+ try{
+  if(!window.claude?.use)throw 0;
+  const [d,a,u]=await Promise.all(['db','assets','user'].map(n=>claude.use(n)));
+  if(!d)throw 0;
+  db=d;assets=a;owner=!!a&&!!(await u?.isOwner());
+  db.doc('situs/utama').onSnapshot(s=>{if(s.exists)site={...site,...s.data()};render()},()=>{});
+  db.collection('karya').onSnapshot(s=>{items=s.docs.map(x=>x.data()).sort((x,y)=>y.dibuat-x.dibuat);render()},()=>{msg=gagal;render()});
+ }catch(e){msg=gagal;render()}
+})();
+</script>
+</body>
+</html>
